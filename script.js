@@ -1,15 +1,8 @@
-/* ==========================================================================
-   LTO Philippines — Redesign
-   js/script.js — lightweight, dependency-free interactions
-   (Bootstrap 5 JS bundle handles navbar toggle & tab/collapse primitives;
-   this file adds the small custom touches on top of it.)
-   ========================================================================== */
+// main script
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ---------------------------------------------------------
-     1. Sticky navbar shadow on scroll
-  --------------------------------------------------------- */
+  // navbar shadow
   var navbar = document.querySelector('.navbar-lto');
   if (navbar) {
     var toggleNavShadow = function () {
@@ -23,9 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', toggleNavShadow, { passive: true });
   }
 
-  /* ---------------------------------------------------------
-     2. Highlight the active nav link based on current page
-  --------------------------------------------------------- */
+  // active link
   var currentPage = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.navbar-lto .nav-link').forEach(function (link) {
     var linkPage = link.getAttribute('href');
@@ -35,9 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  /* ---------------------------------------------------------
-     3. Auto-collapse mobile nav after a link is tapped
-  --------------------------------------------------------- */
+  // collapse nav
   var navCollapseEl = document.getElementById('mainNav');
   if (navCollapseEl && window.bootstrap) {
     var bsCollapse = new bootstrap.Collapse(navCollapseEl, { toggle: false });
@@ -50,16 +39,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------------------------------------------------------
-     4. Custom FAQ accordion (accessible, no Bootstrap JS needed)
-        Markup: .faq-item > button.faq-question + div.faq-answer
-  --------------------------------------------------------- */
+  // faq accordion
   document.querySelectorAll('.faq-question').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var expanded = btn.getAttribute('aria-expanded') === 'true';
       var answer = document.getElementById(btn.getAttribute('aria-controls'));
 
-      // Close all other items in the same FAQ group for a clean single-open accordion
+      // close others
       var group = btn.closest('.faq-accordion');
       if (group) {
         group.querySelectorAll('.faq-question').forEach(function (otherBtn) {
@@ -80,10 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* ---------------------------------------------------------
-     5. Service finder (hero quick-search) — routes the visitor
-        to the relevant anchor on the Services page
-  --------------------------------------------------------- */
+  // service finder
   var finderForm = document.getElementById('serviceFinderForm');
   if (finderForm) {
     finderForm.addEventListener('submit', function (e) {
@@ -94,10 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------------------------------------------------------
-     6. Services page — simple category tab filter
-        Cards carry data-category; tabs carry data-filter
-  --------------------------------------------------------- */
+  // category filter
   var filterTabs = document.querySelectorAll('[data-filter]');
   var filterCards = document.querySelectorAll('[data-category]');
   if (filterTabs.length && filterCards.length) {
@@ -116,9 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------------------------------------------------------
-     7. Back-to-top button
-  --------------------------------------------------------- */
+  // back to top
   var backToTop = document.getElementById('backToTop');
   if (backToTop) {
     var toggleBackToTop = function () {
@@ -135,10 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------------------------------------------------------
-     8. Scroll-reveal for elements marked .reveal
-        Lightweight IntersectionObserver, no external library
-  --------------------------------------------------------- */
+  // scroll reveal
   if ('IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -153,16 +128,13 @@ document.addEventListener('DOMContentLoaded', function () {
       revealObserver.observe(el);
     });
   } else {
-    // Fallback: show everything immediately
+    // show all
     document.querySelectorAll('.reveal').forEach(function (el) {
       el.classList.add('is-visible');
     });
   }
 
-  /* ---------------------------------------------------------
-     9. Basic client-side validation feedback for the
-        (illustrative) contact / feedback form on the site
-  --------------------------------------------------------- */
+  // contact form
   var contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
@@ -178,9 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------------------------------------------------------
-     10. Current year in footer
-  --------------------------------------------------------- */
+  // current year
   document.querySelectorAll('.current-year').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });

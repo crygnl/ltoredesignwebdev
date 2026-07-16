@@ -1,10 +1,3 @@
-/* ==========================================================================
-   LTO Philippines — Redesign Stylesheet
-   Educational redesign project. Built with HTML5, CSS3, Bootstrap 5.
-   Font pairing: Poppins (display/headings) + Open Sans (body/UI text)
-   ========================================================================== */
-
-/* ---------- Design Tokens ---------- */
 :root {
   /* Color palette — blue / yellow / white / gray, LTO-inspired */
   --lto-navy: #0A2A6B;        /* primary brand — header, nav, footer */
@@ -24,14 +17,12 @@
   --gray-100: #F4F6F9;
   --white: #FFFFFF;
 
-  --success: #1B8A5A;
-  --danger: #C4341F;
 
-  /* Typography */
+  /* typography */
   --font-display: 'Poppins', 'Segoe UI', sans-serif;
   --font-body: 'Open Sans', 'Segoe UI', sans-serif;
 
-  /* Spacing scale */
+  /* spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
@@ -40,7 +31,7 @@
   --space-6: 4rem;
   --space-7: 6rem;
 
-  /* Shape & motion */
+  /* shape & motion */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -50,7 +41,7 @@
   --transition: 200ms ease;
 }
 
-/* ---------- Reset & Base ---------- */
+/* reset & base */
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -92,7 +83,7 @@ a {
 }
 a:hover { color: var(--lto-blue-dark); }
 
-/* Visible keyboard focus everywhere */
+/* visible keyboard focus */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -143,9 +134,7 @@ img { max-width: 100%; height: auto; }
 }
 .section-heading.text-center { margin-left: auto; margin-right: auto; text-align: center; }
 
-/* ---------- Signature motif: the route line ----------
-   A dashed lane-marker used as a divider / connector.
-   Ties every page back to LTO's subject: roads. */
+/* road-inspired dashed divider that reinforces the LTO theme */
 .route-line {
   --dash: 14px;
   height: 4px;
@@ -175,7 +164,7 @@ img { max-width: 100%; height: auto; }
   background-size: 20px 100%;
 }
 
-/* Route connector for step/process cards */
+/* route connector for step/process cards */
 .route-steps {
   position: relative;
 }
@@ -214,7 +203,7 @@ img { max-width: 100%; height: auto; }
   box-shadow: var(--shadow-sm);
 }
 
-/* ---------- Skip link ---------- */
+/* skip link */
 .skip-link {
   position: absolute;
   left: -999px;
@@ -231,7 +220,7 @@ img { max-width: 100%; height: auto; }
   top: 0;
 }
 
-/* ---------- Top utility bar ---------- */
+/* top utility bar */
 .utility-bar {
   background: var(--gray-900);
   color: var(--gray-200);
@@ -242,7 +231,7 @@ img { max-width: 100%; height: auto; }
 .utility-bar a:hover { color: var(--lto-yellow); }
 .utility-bar .divider { color: var(--gray-600); margin: 0 0.6rem; }
 
-/* ---------- Navbar ---------- */
+/* nav-bar */
 .navbar-lto {
   background: var(--white);
   padding: 0.75rem 0;
@@ -377,7 +366,7 @@ img { max-width: 100%; height: auto; }
   color: var(--white);
 }
 
-/* ---------- Hero ---------- */
+/* HERO */
 .hero {
   position: relative;
   background: linear-gradient(160deg, var(--lto-navy) 0%, var(--lto-navy-light) 55%, var(--lto-blue) 100%);
@@ -434,7 +423,7 @@ img { max-width: 100%; height: auto; }
 
 .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: var(--space-5); }
 
-/* Quick "find a service" search bar */
+/* quick "find a service" search bar */
 .hero-finder {
   background: var(--white);
   border-radius: var(--radius-md);
@@ -623,7 +612,7 @@ img { max-width: 100%; height: auto; }
 }
 .quick-card:hover .go { text-decoration: underline; }
 
-/* ---------- Online service cards (featured) ---------- */
+/* online service cards area */
 .service-feature {
   background: var(--white);
   border-radius: var(--radius-md);
@@ -658,7 +647,7 @@ img { max-width: 100%; height: auto; }
 .service-feature__body ul { padding-left: 1.1rem; margin-bottom: var(--space-3); color: var(--gray-700); font-size: 0.92rem; }
 .service-feature__body ul li { margin-bottom: 0.3rem; }
 
-/* ---------- Announcements ---------- */
+/* announcements */
 .announce-card {
   background: var(--white);
   border: 1px solid var(--gray-200);
@@ -690,7 +679,7 @@ img { max-width: 100%; height: auto; }
 .announce-card h3 { font-size: 1.02rem; margin-bottom: 0.4rem; }
 .announce-card p { color: var(--gray-600); font-size: 0.9rem; margin-bottom: 0; }
 
-/* ---------- FAQ accordion (custom skin over Bootstrap collapse) ---------- */
+/* faq accordition */
 .faq-item {
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-sm);
@@ -732,7 +721,7 @@ img { max-width: 100%; height: auto; }
 }
 .faq-answer { padding: 0 var(--space-4) var(--space-4); color: var(--gray-600); }
 
-/* ---------- Cards: services page ---------- */
+/* cards:services page */
 .service-card {
   background: var(--white);
   border: 1px solid var(--gray-200);
@@ -774,7 +763,7 @@ img { max-width: 100%; height: auto; }
   border: 1px solid var(--gray-200);
 }
 
-/* Tabs (services page category switch) */
+/* tabs */
 .lto-tabs .nav-link {
   font-family: var(--font-display);
   font-weight: 600;
@@ -790,7 +779,7 @@ img { max-width: 100%; height: auto; }
   border-bottom-color: var(--lto-yellow);
 }
 
-/* Requirements checklist */
+/* requirements checklist */
 .req-list { list-style: none; padding: 0; margin: 0; }
 .req-list li {
   display: flex;
@@ -804,7 +793,7 @@ img { max-width: 100%; height: auto; }
 .req-list li:last-child { border-bottom: none; }
 .req-list li svg { flex-shrink: 0; color: var(--success); margin-top: 0.15rem; }
 
-/* Downloadable forms table */
+/* downloadable forms table */
 .form-download {
   display: flex;
   align-items: center;
@@ -830,7 +819,7 @@ img { max-width: 100%; height: auto; }
 .form-download .fd-name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--gray-900); }
 .form-download .fd-meta { font-size: 0.82rem; color: var(--gray-400); }
 
-/* ---------- Values / mission cards (about page) ---------- */
+/* mission and values area */
 .value-card {
   text-align: center;
   padding: var(--space-4);
@@ -863,7 +852,7 @@ img { max-width: 100%; height: auto; }
 }
 .mvv-card.vision .mvv-card__icon { background: #FFF6DF; color: var(--lto-yellow-dark); }
 
-/* History timeline */
+/* history timeline */
 .timeline { position: relative; padding-left: 2.2rem; }
 .timeline::before {
   content: "";
@@ -896,7 +885,7 @@ img { max-width: 100%; height: auto; }
 .timeline-item h3 { font-size: 1.05rem; margin: 0.2rem 0 0.4rem; }
 .timeline-item p { color: var(--gray-600); margin-bottom: 0; }
 
-/* Org overview stats / leadership */
+/* org overview stats / leadership */
 .org-photo-frame {
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -912,7 +901,7 @@ img { max-width: 100%; height: auto; }
   box-shadow: inset 0 0 0 2px var(--gray-200);
 }
 
-/* ---------- Breadcrumb / page header (interior pages) ---------- */
+/* breadcrumb / page header */
 .page-header {
   background: linear-gradient(135deg, var(--lto-navy) 0%, var(--lto-blue) 100%);
   color: var(--white);
@@ -933,7 +922,7 @@ img { max-width: 100%; height: auto; }
 .page-header .breadcrumb-item.active { color: var(--lto-yellow); }
 .page-header .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.5); }
 
-/* ---------- CTA band ---------- */
+/* CTA band  */
 .cta-band {
   background: var(--lto-navy);
   color: var(--white);
@@ -1014,7 +1003,7 @@ img { max-width: 100%; height: auto; }
 .footer-bottom a { color: var(--gray-400); }
 .footer-bottom a:hover { color: var(--lto-yellow); }
 
-/* ---------- Back to top ---------- */
+/* back to top */
 .back-to-top {
   position: fixed;
   right: 1.25rem;
@@ -1038,14 +1027,14 @@ img { max-width: 100%; height: auto; }
 .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
 .back-to-top:hover { background: var(--lto-blue-dark); }
 
-/* ---------- Utility ---------- */
+/* utility  */
 .text-lto-blue { color: var(--lto-blue) !important; }
 .text-lto-navy { color: var(--lto-navy) !important; }
 .text-lto-yellow { color: var(--lto-yellow) !important; }
 .bg-lto-navy { background: var(--lto-navy) !important; }
 .fw-display { font-family: var(--font-display); }
 
-/* Fade-in on scroll (lightweight, respects reduced motion) */
+/* fade-in on scroll (lightweight, respects reduced motion) */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -1056,7 +1045,7 @@ img { max-width: 100%; height: auto; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- Responsive tweaks ---------- */
+/* ---------- responsive tweaks ---------- */
 @media (max-width: 991.98px) {
   .hero-visual { min-height: 220px; margin-top: var(--space-5); }
   .id-card-mock { width: 260px; }
